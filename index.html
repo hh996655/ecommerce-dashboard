@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电商运营实时数据中心</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">电商运营实时数据中心</h1>
+            <div class="datetime" id="datetime"></div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-content">
+                    <div class="stat-label">实时销售额</div>
+                    <div class="stat-value" id="sales">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-content">
+                    <div class="stat-label">订单数</div>
+                    <div class="stat-value" id="orders">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <div class="stat-label">在线用户</div>
+                    <div class="stat-value" id="users">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-content">
+                    <div class="stat-label">转化率</div>
+                    <div class="stat-value" id="conversion">0%</div>
+                </div>
+            </div>
+        </section>
+
+        <main class="main-grid">
+            <section class="left-panel">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>地域销售热力图</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div id="mapChart" class="chart"></div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>销售渠道分布</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div id="channelChart" class="chart"></div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>库存状况</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <div class="metric-label">总库存</div>
+                                <div class="metric-value" id="totalStock">0</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">库存周转率</div>
+                                <div class="metric-value" id="stockTurnover">0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="middle-panel">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>实时销售趋势</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div id="trendChart" class="chart"></div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>关键指标</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div id="metricsChart" class="chart"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="right-panel">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>商品销量 Top 10</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div id="top10Chart" class="chart"></div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>用户画像分布</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div id="userProfileChart" class="chart"></div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>运营指标</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <div class="metric-label">退货率</div>
+                                <div class="metric-value" id="returnRate">0%</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">加购率</div>
+                                <div class="metric-value" id="cartRate">0%</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">库存预警</div>
+                                <div class="metric-value" id="stockAlert">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="alerts">
+                <div class="alert-title">⚠️ 预警信息</div>
+                <div class="alert-list" id="alertList"></div>
+            </div>
+            <div class="notices">
+                <div class="notice-title">📢 运营通知</div>
+                <div class="notice-content" id="noticeContent">
+                    <marquee behavior="scroll" direction="left" onmouseover="this.stop()" onmouseout="this.start()">
+                        <span id="noticeText">欢迎使用电商运营实时数据中心 | 今日促销活动已开始 | 系统运行正常 | 最新销售数据已更新</span>
+                    </marquee>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/charts.js"></script>
+</body>
+</html>
